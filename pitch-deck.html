@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOUBLE FORM — Pitch Deck · عرض الخدمات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Cairo:wght@300;400;600;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0A0A0A;
+    --gold:#F2B705;
+    --gold-deep:#C99504;
+    --white:#FFFFFF;
+    --grey:#8A8A8A;
+    --line:rgba(242,183,5,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#1a1a1a;
+    font-family:'Montserrat',sans-serif;
+    color:var(--black);
+    -webkit-font-smoothing:antialiased;
+  }
+  .ar{font-family:'Cairo',sans-serif;direction:rtl}
+
+  /* ---------- SLIDE FRAME ---------- */
+  .slide{
+    width:297mm;height:210mm;
+    background:var(--white);
+    margin:14px auto;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 8px 40px rgba(0,0,0,.5);
+    page-break-after:always;
+  }
+  .slide:last-child{page-break-after:auto}
+  .pad{padding:16mm 18mm;flex:1;display:flex;flex-direction:column}
+
+  /* ---------- SHARED BITS ---------- */
+  .kicker{
+    font-size:9pt;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:700;margin-bottom:8px;
+  }
+  .kicker .ar{letter-spacing:0;font-size:9.5pt}
+  h2.sec{font-size:34pt;font-weight:900;letter-spacing:-.02em;line-height:1}
+  h2.sec em{font-style:normal;color:var(--gold-deep)}
+  .rule{height:3px;width:64px;background:var(--gold);margin:14px 0 6px}
+  .sub{font-size:10.5pt;color:#444;line-height:1.6;max-width:70%}
+  .sub .ar{display:block;color:#666;font-size:10pt;margin-top:5px;direction:rtl;text-align:left}
+
+  .pageno{
+    position:absolute;bottom:9mm;right:18mm;
+    font-size:8pt;letter-spacing:.3em;color:#bbb;font-weight:600;
+  }
+  .brandmark{
+    position:absolute;bottom:8mm;left:18mm;
+    display:flex;align-items:center;gap:7px;
+  }
+  .df{
+    width:22px;height:22px;border:2px solid var(--black);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:9pt;letter-spacing:-.06em;background:var(--black);color:var(--white);
+  }
+  .brandmark span{font-size:7pt;letter-spacing:.28em;font-weight:700}
+
+  /* ---------- LOGO MONOGRAM ---------- */
+  .mono{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-weight:900;letter-spacing:-.09em;
+  }
+
+  /* ================= 1 · COVER ================= */
+  .cover{background:var(--black);color:var(--white);justify-content:center;align-items:center;text-align:center}
+  .cover:before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(242,183,5,.16), transparent 55%),
+      linear-gradient(115deg, transparent 62%, rgba(242,183,5,.09) 62%, rgba(242,183,5,.09) 64%, transparent 64%);
+  }
+  .cover .inner{position:relative;z-index:2}
+  .cover .bigmono{
+    font-size:104pt;line-height:1;color:var(--white);
+    display:block;margin-bottom:6px;
+  }
+  .cover .bigmono b{color:var(--gold);font-weight:900}
+  .cover h1{
+    font-size:44pt;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+    margin:4px 0 2px;white-space:nowrap;
+  }
+  .cover .tag{
+    font-size:14pt;letter-spacing:.44em;font-weight:400;color:var(--gold);
+    text-transform:uppercase;margin-bottom:26px;
+  }
+  .cover .tag2{
+    font-size:10pt;letter-spacing:.3em;color:#bdbdbd;text-transform:uppercase;
+  }
+  .cover .divider{width:120px;height:2px;background:var(--gold);margin:20px auto}
+  .cover .studio{
+    font-size:8.5pt;letter-spacing:.5em;color:#fff;text-transform:uppercase;
+    opacity:.75;
+  }
+  .cover .studio .ar{letter-spacing:0;font-size:9.5pt;display:block;margin-top:6px;opacity:.8}
+
+  /* ================= 2 · WHO WE ARE ================= */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:auto;margin-bottom:auto}
+  .member{
+    border:1.5px solid #e6e6e6;padding:11px 12px 13px;position:relative;
+    display:flex;flex-direction:column;min-height:96mm;
+  }
+  .member:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:var(--gold)}
+  .avatar{
+    width:52px;height:52px;border-radius:50%;background:var(--black);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18pt;margin-bottom:12px;
+  }
+  .member h3{font-size:15pt;font-weight:900;letter-spacing:-.01em}
+  .member .role{
+    font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);
+    font-weight:700;margin:4px 0 9px;
+  }
+  .member .role.ar{letter-spacing:0;font-size:9pt}
+  .member p{font-size:8.6pt;line-height:1.62;color:#555}
+  .member p.ar{font-size:8.4pt;color:#777;margin-top:7px;padding-top:7px;border-top:1px dashed #e2e2e2}
+  .member .skill{
+    margin-top:auto;padding-top:10px;font-size:7.5pt;letter-spacing:.14em;
+    text-transform:uppercase;color:#999;font-weight:600;
+  }
+
+  .formula{
+    display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+    background:var(--black);color:var(--white);padding:13px 20px;margin-bottom:9mm;
+  }
+  .formula .n{font-size:9pt;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .formula .n b{color:var(--gold)}
+  .formula .op{font-size:15pt;color:var(--gold);font-weight:300}
+  .formula .ar{letter-spacing:0;font-size:10pt}
+
+  /* ================= 3 · WHY US ================= */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:9mm;flex:1;align-content:center}
+  .col{padding:14px 16px;border:1.5px solid #e8e8e8}
+  .col.bad{background:#fafafa}
+  .col.good{background:var(--black);border-color:var(--black);color:var(--white)}
+  .col h4{
+    font-size:9pt;letter-spacing:.24em;text-transform:uppercase;font-weight:800;margin-bottom:4px;
+  }
+  .col h4 .ar{letter-spacing:0;font-size:9.5pt;display:block;opacity:.75;margin-top:3px}
+  .col.bad h4{color:#999}
+  .col.good h4{color:var(--gold)}
+  .col ul{list-style:none;margin-top:13px}
+  .col li{
+    font-size:9.6pt;line-height:1.5;padding:7px 0 7px 22px;position:relative;border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  .col.good li{border-bottom:1px solid rgba(255,255,255,.09);color:#e8e8e8}
+  .col li:before{
+    content:"✕";position:absolute;left:0;top:7px;color:#cc2b2b;font-weight:900;font-size:9pt;
+  }
+  .col.good li:before{content:"✓";color:var(--gold)}
+  .col li .ar{display:block;font-size:9pt;color:#888;margin-top:2px}
+  .col.good li .ar{color:#9a9a9a}
+
+  /* ================= 4 · SERVICES ================= */
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:9mm;flex:1;align-content:center}
+  .svc\boxed{border:1.5px solid #e8e8e8;padding:16px 18px;position:relative}
+  .svcbox.design{border-top:5px solid var(--gold)}
+  .svcbox.web{border-top:5px solid var(--black)}
+  .svcbox .num{
+    font-size:36pt;font-weight:900;color:#f0f0f0;position:absolute;top:6px;right:14px;line-height:1;
+  }
+  .svcbox h3{font-size:17pt;font-weight:900;letter-spacing:-.02em;position:relative}
+  .svcbox h3 .ar{display:block;font-size:13pt;color:#666;margin-top:2px}
+  .svcbox .tagline{
+    font-size:7.5pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);
+    font-weight:700;margin:7px 0 13px;
+  }
+  .svcbox .item{
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    padding:9px 0;border-top:1px solid #efefef;
+  }
+  .svcbox .item .name{font-size:10pt;font-weight:700}
+  .svcbox .item .name .ar{display:block;font-size:9pt;font-weight:400;color:#888;margin-top:1px}
+  .svcbox .item .desc{font-size:8pt;color:#999;text-align:right;max-width:44%}
+
+  /* ================= 5 · PRICES ================= */
+  .prices{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;flex:1;align-content:center}
+  .price{
+    border:1.5px solid #e8e8e8;padding:14px 12px;display:flex;flex-direction:column;
+    text-align:center;position:relative;background:#fff;
+  }
+  .price.hot{background:var(--black);border-color:var(--black);color:var(--white);transform:scale(1.03)}
+  .price .flag{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:var(--gold);color:#000;font-size:6.5pt;font-weight:800;letter-spacing:.16em;
+    padding:3px 9px;text-transform:uppercase;white-space:nowrap;
+  }
+  .price h5{font-size:8.5pt;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:3px}
+  .price h5 .ar{display:block;letter-spacing:0;font-size:9pt;text-transform:none;font-weight:600;opacity:.7;margin-top:2px}
+  .price .amt{font-size:26pt;font-weight:900;letter-spacing:-.03em;margin:9px 0 2px;color:var(--gold-deep)}
+  .price.hot .amt{color:var(--gold)}
+  .price .cur{font-size:8pt;letter-spacing:.2em;font-weight:700;color:#aaa}
+  .price.hot .cur{color:#888}
+  .price .note{font-size:7.6pt;color:#888;line-height:1.5;margin-top:9px;padding-top:9px;border-top:1px solid #eee}
+  .price.hot .note{color:#aaa;border-top:1px solid rgba(255,255,255,.14)}
+
+  .pricefoot{
+    margin-top:7mm;background:#faf7ee;border-left:4px solid var(--gold);
+    padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .pricefoot .t{font-size:9.6pt;line-height:1.55}
+  .pricefoot .t .ar{display:block;color:#777;font-size:9pt}
+  .pricefoot .pay{
+    background:var(--black);color:var(--white);font-size:8pt;font-weight:800;
+    letter-spacing:.16em;padding:9px 15px;text-transform:uppercase;white-space:nowrap;
+  }
+
+  /* ================= 6 · PACKAGES ================= */
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;flex:1;align-content:center}
+  .pack{border:1.5px solid #e8e8e8;padding:16px 15px;display:flex;flex-direction:column}
+  .pack.mid{background:var(--black);color:var(--white);border-color:var(--black)}
+  .pack .pnum{font-size:7.5pt;letter-spacing:.3em;color:var(--gold-deep);font-weight:800}
+  .pack h4{font-size:16pt;font-weight:900;letter-spacing:-.02em;margin:6px 0 2px}
+  .pack h4 .ar{display:block;font-size:11pt;font-weight:600;color:#888;margin-top:2px}
+  .pack.mid h4 .ar{color:#9a9a9a}
+  .pack .price-tag{font-size:24pt;font-weight:900;color:var(--gold-deep);margin:12px 0 2px;letter-spacing:-.03em}
+  .pack.mid .price-tag{color:var(--gold)}
+  .pack .cur{font-size:7.5pt;letter-spacing:.24em;font-weight:700;color:#aaa}
+  .pack ul{list-style:none;margin-top:13px;flex:1}
+  .pack li{
+    font-size:8.8pt;line-height:1.45;padding:6px 0 6px 17px;position:relative;
+    border-bottom:1px solid #f0f0f0;color:#555;
+  }
+  .pack.mid li{border-bottom:1px solid rgba(255,255,255,.1);color:#ddd}
+  .pack li:before{content:"+";position:absolute;left:0;top:5px;color:var(--gold);font-weight:900}
+  .pack li .ar{display:block;font-size:8.2pt;color:#999}
+  .pack.mid li .ar{color:#999}
+  .pack .badge{
+    margin-top:12px;background:var(--gold);color:#000;text-align:center;
+    font-size:7.5pt;font-weight:900;letter-spacing:.2em;padding:7px;text-transform:uppercase;
+  }
+
+  /* ================= 7 · PORTFOLIO ================= */
+  .grid6{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:5mm;flex:1}
+  .tile{
+    position:relative;overflow:hidden;background:#f4f4f4;border:1px solid #e5e5e5;
+    display:flex;align-items:center;justify-content:center;min-height:0;
+  }
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .tile .ph{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:10px;font-size:7.5pt;letter-spacing:.18em;
+    text-transform:uppercase;color:#bbb;font-weight:700;line-height:1.9;
+  }
+  .tile .ph b{display:block;font-size:16pt;color:#e0e0e0;letter-spacing:0}
+  .tile .cap{
+    position:absolute;left:0;bottom:0;width:100%;
+    background:linear-gradient(transparent,rgba(0,0,0,.86));
+    color:#fff;padding:16px 9px 7px;font-size:7.4pt;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:.25s;
+  }
+  .tile:hover .cap{opacity:1}
+  .tile .cap .ar{display:block;font-size:7.4pt;letter-spacing:0;text-transform:none;font-weight:400;opacity:.85;margin-top:2px}
+  .tile.sample:after{
+    content:"SAMPLE";position:absolute;top:6px;right:6px;background:var(--gold);
+    color:#000;font-size:6pt;font-weight:900;letter-spacing:.14em;padding:3px 6px;
+  }
+  .tile.wide{grid-column:span 2}
+
+  /* ================= 8 · PROCESS ================= */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;flex:1;align-content:center}
+  .step{border-top:4px solid var(--gold);background:#fafafa;padding:14px 12px;position:relative}
+  .step .no{
+    font-size:26pt;font-weight:900;color:var(--gold);line-height:1;opacity:.55;
+  }
+  .step h5{font-size:10pt;font-weight:800;margin:7px 0 5px;letter-spacing:-.01em}
+  .step h5 .ar{display:block;font-size:9pt;color:#777;font-weight:600}
+  .step p{font-size:7.8pt;color:#888;line-height:1.55}
+  .step p .ar{display:block;color:#a2a2a2;margin-top:4px}
+  .step .dur{
+    position:absolute;top:11px;right:11px;font-size:6.5pt;font-weight:800;
+    letter-spacing:.1em;color:#bbb;text-transform:uppercase;
+  }
+
+  .terms{
+    margin-top:7mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;
+  }
+  .term{background:var(--black);color:#fff;padding:12px 14px}
+  .term h6{font-size:7.5pt;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;font-weight:800;margin-bottom:6px}
+  .term h6 .ar{letter-spacing:0;font-size:8.5pt;display:block;opacity:.8;margin-top:2px}
+  .term p{font-size:9pt;line-height:1.55;color:#ddd}
+  .term p b{color:var(--gold)}
+  .term p .ar{display:block;color:#8f8f8f;font-size:8.4pt;margin-top:3px}
+
+  /* ================= 9 · CLOSING ================= */
+  .close{background:var(--black);color:#fff;justify-content:center;align-items:center;text-align:center}
+  .close:before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 55%, rgba(242,183,5,.15), transparent 58%);
+  }
+  .close .inner{position:relative;z-index:2}
+  .close .mono-big{font-size:64pt;line-height:1;color:#fff}
+  .close .mono-big b{color:var(--gold)}
+  .close h2{font-size:34pt;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin:8px 0 4px;white-space:nowrap}
+  .close .line{font-size:13pt;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+  .close .line.ar{letter-spacing:0;font-size:15pt}
+  .close .desc{font-size:9.5pt;color:#9a9a9a;letter-spacing:.24em;text-transform:uppercase;margin-bottom:26px}
+  .close .desc .ar{display:block;letter-spacing:0;font-size:10.5pt;color:#8a8a8a;margin-top:5px;text-transform:none}
+  .contacts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .contact{
+    border:1.5px solid rgba(242,183,5,.5);padding:11px 20px;min-width:180px;text-align:center;
+  }
+  .contact .lbl{font-size:6.5pt;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:800}
+  .contact .val{font-size:13pt;font-weight:800;margin-top:5px;letter-spacing:.03em}
+  .contact .val small{display:block;font-size:7pt;letter-spacing:.14em;color:#777;font-weight:600;margin-top:3px}
+  .socials{display:flex;gap:22px;justify-content:center;font-size:8.5pt;letter-spacing:.2em;color:#bbb;text-transform:uppercase;font-weight:600}
+  .socials b{color:var(--gold);font-weight:800}
+  .offer{
+    margin-top:26px;background:var(--gold);color:#000;padding:12px 26px;
+    display:inline-block;font-size:9.5pt;font-weight:900;letter-spacing:.2em;text-transform:uppercase;
+  }
+  .offer .ar{display:block;letter-spacing:0;font-size:10.5pt;font-weight:700;margin-top:3px;text-transform:none}
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff}
+    .slide{margin:0;box-shadow:none;width:297mm;height:210mm}
+    .noprint{display:none!important}
+    @page{size:A4 landscape;margin:0}
+  }
+  .noprint{
+    position:fixed;top:12px;right:12px;z-index:99;background:var(--gold);color:#000;
+    border:none;padding:11px 20px;font-weight:800;font-size:12px;letter-spacing:.1em;
+    cursor:pointer;text-transform:uppercase;font-family:inherit;
+  }
+</style>
+</head>
+<body>
+
+<button class="noprint" onclick="window.print()">⬇ Export PDF</button>
+
+<!-- ============ 1 · COVER ============ -->
+<section class="slide cover">
+  <div class="inner">
+    <span class="bigmono mono">D<b>F</b></span>
+    <h1>Double Form</h1>
+    <div class="tag">Two Minds. One Form.</div>
+    <div class="divider"></div>
+    <div class="tag2">Built to make brands stand out.</div>
+    <div class="divider"></div>
+    <div class="studio">
+      Creative Design Studio
+      <span class="ar">استوديو التصميم الإبداعي · تصميم وبرمجة تحت سقف واحد</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · WHO WE ARE ============ -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Who We Are <span class="ar">— مَن نحن</span></div>
+    <h2 class="sec">Three minds. <em>One team.</em></h2>
+    <div class="rule"></div>
+    <div class="sub">
+      A complete 3-in-1 creative trio — you never have to hire a designer and a developer separately again.
+      <span class="ar">ثلاثي إبداعي متكامل من 3 أشخاص — مش هتحتاج تاني توظّف مصمم ومطوّر منفصلين.</span>
+    </div>
+
+    <div class="formula">
+      <span class="n"><b>2</b> Graphic Designers</span>
+      <span class="op">+</span>
+      <span class="n"><b>1</b> Web Developer</span>
+      <span class="op">=</span>
+      <span class="n ar"><b>3-in-1</b> · مصممين اثنين + مطوّر واحد</span>
+    </div>
+
+    <div class="trio">
+      <div class="member">
+        <div class="avatar">J</div>
+        <h3>James</h3>
+        <div class="role">Brand Identity Designer</div>
+        <p>Specializing in brand identity and visual storytelling, James translates complex business ideas into memorable logos and cohesive design systems — sharp, timeless, built to stand out.</p>
+        <p class="ar">متخصص في هوية البراند والسرد البصري. يحوّل أفكار الأعمال المعقدة إلى شعارات لا تُنسى وأنظمة تصميم متماسكة — هوية حادة وخالدة تخلّي البراند يلفت الانتباه.</p>
+        <div class="skill">Logos · Identity · Systems</div>
+      </div>
+
+      <div class="member">
+        <div class="avatar">M</div>
+        <h3>Michael</h3>
+        <div class="role">Visual &amp; Digital Designer</div>
+        <p>Focused on digital design, typography and creative direction, Michael crafts engaging visual assets across social media and print — with a keen eye for detail, consistency and personality.</p>
+        <p class="ar">يركّز على التصميم الرقمي والخطوط والإبداعي. يصنع مواد بصرية جذابة على السوشيال ميديا والطباعة — بتفاصيل دقيقة تضيف اتساقاً وشخصية لكل مشروع.</p>
+        <div class="skill">Social · Print · Type</div>
+      </div>
+
+      <div class="member">
+        <div class="avatar">P</div>
+        <h3>Patrick</h3>
+        <div class="role">Lead Web Developer</div>
+        <p>Bridging design and technology, Patrick turns static concepts into fast, responsive, interactive websites — clean code, seamless UX and high performance on every device.</p>
+        <p class="ar">يجمع بين التصميم والتقنية. يحوّل المفاهيم الثابتة إلى مواقع سريعة ومتجاوبة وتفاعلية — كود نظيف وتجربة مستخدم سلسة وأداء عالي على كل الأجهزة.</p>
+        <div class="skill">Web · UX · Performance</div>
+      </div>
+    </div>
+  </div>
+  <div class="brandmark"><span class="df">DF</span><span>DOUBLE FORM</span></div>
+  <div class="pageno">01</div>
+</section>
+
+<!-- ============ 3 · WHY US ============ -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Why Double Form <span class="ar">— ليه دبل فورم؟</span></div>
+    <h2 class="sec">The old way is <em>broken.</em></h2>
+    <div class="rule"></div>
+    <div class="sub">
+      Most businesses waste weeks — and money — stitching together two freelancers who never talk to each other.
+      <span class="ar">معظم أصحاب الأعمال بيضيّوا أسابيع وفلوس وهم بيجمعوا بين مصمم ومطوّر ما بيتكلّموش مع بعض.</span>
+    </div>
+
+    <div class="why">
+      <div class="col bad">
+        <h4>Hiring separately <span class="ar">— الطريقة القديمة</span></h4>
+        <ul>
+          <li>Two separate contracts, two separate budgets <span class="ar">عقد منفصلين و_budget منفصل</span></li>
+          <li>The developer misinterprets the design <span class="ar">المطوّر مش بيفهم التصميم صح</span></li>
+          <li>Inconsistent brand look across print and web <span class="ar">هوية غير متطابقة بين الطباعة والويب</span></li>
+          <li>You become the messenger between both <span class="ar">إنت اللي بتنقل بين الاتنين</span></li>
+          <li>Weeks lost in back-and-forth <span class="ar">أسابيع بتضيع في الرجوع والقدام</span></li>
+        </ul>
+      </div>
+
+      <div class="col good">
+        <h4>With Double Form <span class="ar">— مع دبل فورم</span></h4>
+        <ul>
+          <li>One team, one contract, one price <span class="ar">فريق واحد، عقد واحد، سعر واحد</span></li>
+          <li>Designers and developer sit at the same table <span class="ar">المصممين والمطوّر على نفس الترابيزة</span></li>
+          <li>Perfect visual consistency — logo to live site <span class="ar">تطابق بصري كامل من الشعار للموقع</span></li>
+          <li>You deal with one point of contact <span class="ar">بتعامل مع شخص واحد بس</span></li>
+          <li>Faster delivery, zero miscommunication <span class="ar">تسليم أسرع وبدون سوء تفاهم</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="brandmark"><span class="df">DF</span><span>DOUBLE FORM</span></div>
+  <div class="pageno">02</div>
+</section>
+
+<!-- ============ 4 · SERVICES ============ -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">What We Do <span class="ar">— خدماتنا</span></div>
+    <h2 class="sec">Two services. <em>One roof.</em></h2>
+    <div class="rule"></div>
+    <div class="sub">
+      Everything your brand needs to exist, look sharp, and sell online.
+      <span class="ar">كل اللي براندك محتاجه عشان يوجد ويبان حلو ويبيع أونلاين.</span>
+    </div>
+
+    <div class="svc">
+      <div class="svcbox design">
+        <div class="num">01</div>
+        <h3>Graphic Design <span class="ar">التصميم الجرافيكي</span></h3>
+        <div class="tagline">Identity · Social · Advertising</div>
+
+        <div class="item">
+          <div class="name">Logo &amp; Brand Identity <span class="ar">شعار وهوية بصرية</span></div>
+          <div class="desc">Logo, colors, fonts, usage guide</div>
+        </div>
+        <div class="item">
+          <div class="name">Social Media Designs <span class="ar">تصميمات سوشيال ميديا</span></div>
+          <div class="desc">Feed + stories, brand-consistent</div>
+        </div>
+        <div class="item">
+          <div class="name">Advertising Designs <span class="ar">تصميمات إعلانية</span></div>
+          <div class="desc">Ad sets for all platforms</div>
+        </div>
+        <div class="item">
+          <div class="name">Menus · Flyers · Print <span class="ar">منيوس · فلايرز · طباعة</span></div>
+          <div class="desc">Print-ready files</div>
+        </div>
+      </div>
+
+      <div class="svcbox web">
+        <div class="num">02</div>
+        <h3>Website Design &amp; Development <span class="ar">تصميم وبرمجة المواقع</span></h3>
+        <div class="tagline">Design · Code · Deploy</div>
+
+        <div class="item">
+          <div class="name">Landing Page <span class="ar">صفحة هبوط</span></div>
+          <div class="desc">1 page, mobile-first, WhatsApp CTA</div>
+        </div>
+        <div class="item">
+          <div class="name">Business Website <span class="ar">موقع شركة</span></div>
+          <div class="desc">4–6 pages · Arabic + English</div>
+        </div>
+        <div class="item">
+          <div class="name">E-commerce / Booking <span class="ar">متجر / حجوزات</span></div>
+          <div class="desc">Products, appointments, payments</div>
+        </div>
+        <div class="item">
+          <div class="name">Care &amp; Maintenance <span class="ar">صيانة وتحديثات</span></div>
+          <div class="desc">Updates, fixes, uptime</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="brandmark"><span class="df">DF</span><span>DOUBLE FORM</span></div>
+  <div class="pageno">03</div>
+</section>
+
+<!-- ============ 5 · PRICES ============ -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Prices <span class="ar">— الأسعار (أقل سعر في السوق)</span></div>
+    <h2 class="sec">Clear prices. <em>No surprises.</em></h2>
+    <div class="rule"></div>
+    <div class="sub">
+      Starting prices in EGP — built for small businesses that want quality without the agency markup.
+      <span class="ar">أسعار تبدأ من الجنيه المصري — معمولة للشركات الصغيرة اللي عايزة جودة من غير عمولة وكبيرة.</span>
+    </div>
+
+    <div class="prices">
+      <div class="price">
+        <h5>Logo &amp; Identity <span class="ar">شعار وهوية</span></h5>
+        <div class="amt">1,000</div>
+        <div class="cur">EGP · تبدأ من</div>
+        <div class="note">2 concepts · 2 revisions<br><span class="ar">شخطتين ومراجعتين</span></div>
+      </div>
+
+      <div class="price">
+        <h5>Social Media <span class="ar">سوشيال ميديا</span></h5>
+        <div class="amt">70</div>
+        <div class="cur">EGP / POST</div>
+        <div class="note">600 EGP / 10 posts<br><span class="ar">٦٠٠ لـ ١٠ بوستات</span></div>
+      </div>
+
+      <div class="price">
+        <h5>Advertising Set <span class="ar">طقم إعلاني</span></h5>
+        <div class="amt">300</div>
+        <div class="cur">EGP / 3 ADS</div>
+        <div class="note">All platforms<br><span class="ar">كل المنصات</span></div>
+      </div>
+
+      <div class="price hot">
+        <div class="flag">Most Popular · الأكثر طلباً</div>
+        <h5>Landing Page <span class="ar">صفحة هبوط</span></h5>
+        <div class="amt">2,000</div>
+        <div class="cur">EGP · تبدأ من</div>
+        <div class="note">Design + build + deploy<br><span class="ar">تصميم وبرمجة ورفع</span></div>
+      </div>
+
+      <div class="price">
+        <h5>Business Site <span class="ar">موقع شركة</span></h5>
+        <div class="amt">4,000</div>
+        <div class="cur">EGP · تبدأ من</div>
+        <div class="note">4–6 pages · AR + EN<br><span class="ar">عربي وإنجليزي</span></div>
+      </div>
+
+      <div class="price">
+        <h5>E-commerce <span class="ar">متجر إلكتروني</span></h5>
+        <div class="amt">8,000</div>
+        <div class="cur">EGP · تبدأ من</div>
+        <div class="note">Products + checkout<br><span class="ar">منتجات ودفع</span></div>
+      </div>
+
+      <div class="price">
+        <h5>Ad Design Set <span class="ar">طقم تصميمات</span></h5>
+        <div class="amt">300</div>
+        <div class="cur">EGP / 3 ADS</div>
+        <div class="note">Campaign-ready<br><span class="ar">جاهزة للحملة</span></div>
+      </div>
+
+      <div class="price">
+        <h5>Care Plan <span class="ar">خطة صيانة</span></h5>
+        <div class="amt">500</div>
+        <div class="cur">EGP / MONTH</div>
+        <div class="note">Updates + fixes<br><span class="ar">تحديثات وإصلاحات</span></div>
+      </div>
+    </div>
+
+    <div class="pricefoot">
+      <div class="t">
+        <b>Pay with InstaPay — 50% to book, 50% on delivery.</b>
+        <span class="ar">الدفع بإنستاباي — ٥٠٪ عشان نحجز الشغل، والباقي عند التسليم.</span>
+      </div>
+      <div class="pay">InstaPay · إنستاباي</div>
+    </div>
+  </div>
+  <div class="brandmark"><span class="df">DF</span><span>DOUBLE FORM</span></div>
+  <div class="pageno">04</div>
+</section>
+
+<!-- ============ 6 · PACKAGES ============ -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Launch Packages <span class="ar">— باقات الإطلاق</span></div>
+    <h2 class="sec">Bundle &amp; <em>save.</em></h2>
+    <div class="rule"></div>
+    <div class="sub">
+      For new businesses and startups — everything you need to launch, at one price, from one team.
+      <span class="ar">للسناشئين ومشاريع الأعمال الجديدة — كل اللي محتاجه عشان تطلق، بسعر واحد، من فريق واحد.</span>
+    </div>
+
+    <div class="packs">
+      <div class="pack">
+        <div class="pnum">01</div>
+        <h4>Brand Starter <span class="ar">بداية البراند</span></h4>
+        <div class="price-tag">1,500</div>
+        <div class="cur">EGP · ONE-TIME</div>
+        <ul>
+          <li>Logo design <span class="ar">تصميم شعار</span></li>
+          <li>Full brand identity <span class="ar">هوية بصرية كاملة</span></li>
+          <li>5 social media designs <span class="ar">٥ تصميمات سوشيال</span></li>
+          <li>2 rounds of revisions <span class="ar">جولتين مراجعة</span></li>
+        </ul>
+        <div class="badge">Save 20%</div>
+      </div>
+
+      <div class="pack mid">
+        <div class="pnum">02 · RECOMMENDED</div>
+        <h4>Brand + Site <span class="ar">براند + موقع</span></h4>
+        <div class="price-tag">5,000</div>
+        <div class="cur">EGP · ONE-TIME</div>
+        <ul>
+          <li>Everything in Brand Starter <span class="ar">كل باقة البداية</span></li>
+          <li>Landing page website <span class="ar">صفحة هبوط</span></li>
+          <li>Mobile-first responsive build <span class="ar">متجاوب مع الموبايل</span></li>
+          <li>WhatsApp booking CTA <span class="ar">زر حجز واتساب</span></li>
+          <li>Live deployment <span class="ar">رفع الموقع أونلاين</span></li>
+        </ul>
+        <div class="badge">Best Value · أفضل قيمة</div>
+      </div>
+
+      <div class="pack">
+        <div class="pnum">03</div>
+        <h4>Full Launch <span class="ar">الإطلاق الكامل</span></h4>
+        <div class="price-tag">8,000</div>
+        <div class="cur">EGP · ONE-TIME</div>
+        <ul>
+          <li>Everything in Brand + Site <span class="ar">كل باقة البراند والموقع</span></li>
+          <li>10 advertising designs <span class="ar">١٠ تصميمات إعلانية</span></li>
+          <li>1 month social media <span class="ar">شهر سوشيال ميديا</span></li>
+          <li>1 month website support <span class="ar">شهر دعم فني</span></li>
+        </ul>
+        <div class="badge">Save 35%</div>
+      </div>
+    </div>
+  </div>
+  <div class="brandmark"><span class="df">DF</span><span>DOUBLE FORM</span></div>
+  <div class="pageno">05</div>
+</section>
+
+<!-- ============ 7 · PORTFOLIO ============ -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Selected Work <span class="ar">— أعمال مختارة</span></div>
+    <h2 class="sec">Proof, not <em>promises.</em></h2>
+    <div class="rule"></div>
+    <div class="sub">
+      Product advertising, retail campaigns, F&amp;B branding and full websites — designed and built in-house.
+      <span class="ar">إعلانات منتجات، حملات تجارية، هوية مطاعم ومواقع كاملة — تصميم وتنفيذ عندنا.</span>
+    </div>
+
+    <div class="grid6">
+      <div class="tile">
+        <div class="ph"><b>01</b>Orange Juice<br>Poster</div>
+        <img src="brand/assets/01-juice.jpg" alt="Orange juice poster" onerror="this.style.display='none'">
+        <div class="cap">Orange Juice Poster <span class="ar">بوستر عصير برتقال — تصميم سوشيال</span></div>
+      </div>
+
+      <div class="tile">
+        <div class="ph"><b>02</b>Nike Tech<br>Fleece</div>
+        <img src="brand/assets/02-nike.jpg" alt="Nike poster" onerror="this.style.display='none'">
+        <div class="cap">Sportswear Ad <span class="ar">إعلان ملابس رياضية — كونسبت</span></div>
+      </div>
+
+      <div class="tile">
+        <div class="ph"><b>03</b>PlayStation<br>Controller</div>
+        <img src="brand/assets/03-sony.jpg" alt="PlayStation poster" onerror="this.style.display='none'">
+        <div class="cap">Tech Product Ad <span class="ar">إعلان منتج تقني — كونسبت</span></div>
+      </div>
+
+      <div class="tile">
+        <div class="ph"><b>04</b>Special<br>SALE</div>
+        <img src="brand/assets/04-sale.jpg" alt="Sale poster" onerror="this.style.display='none'">
+        <div class="cap">Retail Sale Campaign <span class="ar">حملة تخفيضات — بيع بالتجزئة</span></div>
+      </div>
+
+      <div class="tile">
+        <div class="ph"><b>05</b>911 Cafe<br>Coffee Latte</div>
+        <img src="brand/assets/05-coffee.jpg" alt="Coffee poster" onerror="this.style.display='none'">
+        <div class="cap">F&amp;B Branding <span class="ar">هوية مطعم/كافيه — تصميم منتج</span></div>
+      </div>
+
+      <div class="tile">
+        <div class="ph"><b>06</b>Spider-Man<br>Poster</div>
+        <img src="brand/assets/06-spiderman.jpg" alt="Spider-Man poster" onerror="this.style.display='none'">
+        <div class="cap">Poster &amp; Photo Manipulation <span class="ar">بوستر ومعالجة صور</span></div>
+      </div>
+
+      <div class="tile wide sample">
+        <div class="ph"><b>07</b>Neven Nail Studio<br>Full Website</div>
+        <img src="brand/assets/07-neven.jpg" alt="Neven website" onerror="this.style.display='none'">
+        <div class="cap">Website — Sample Project <span class="ar">موقع كامل — مشروع تجريبي (عربي/إنجليزي، حجز واتساب، حاسبة أسعار)</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="brandmark"><span class="df">DF</span><span>DOUBLE FORM</span></div>
+  <div class="pageno">06</div>
+</section>
+
+<!-- ============ 8 · PROCESS ============ -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">How It Works <span class="ar">— طريقة العمل</span></div>
+    <h2 class="sec">Simple. Fast. <em>Clear.</em></h2>
+    <div class="rule"></div>
+    <div class="sub">
+      From first message to live website — you always know exactly what's happening.
+      <span class="ar">من أول رسالة لموقع أونلاين — إنت دايماً عارف إيه اللي بيحصل.</span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="dur">Day 1</div>
+        <div class="no">1</div>
+        <h5>Brief <span class="ar">البريف</span></h5>
+        <p>You tell us the goal. We reply with a clear quote.<span class="ar">إنت بتقولنا الهدف ونرد بعرض سعر واضح.</span></p>
+      </div>
+      <div class="step">
+        <div class="dur">Day 2–4</div>
+        <div class="no">2</div>
+        <h5>Design <span class="ar">التصميم</span></h5>
+        <p>James &amp; Michael build the logo and visuals.<span class="ar">جيمس ومايكل يبنوا الشعار والهوية.</span></p>
+      </div>
+      <div class="step">
+        <div class="dur">Day 4–5</div>
+        <div class="no">3</div>
+        <h5>Review <span class="ar">المراجعة</span></h5>
+        <p>You request changes. We refine until it's right.<span class="ar">إنت بتطلب التعديلات لحد ما يعجبك.</span></p>
+      </div>
+      <div class="step">
+        <div class="dur">Day 5–9</div>
+        <div class="no">4</div>
+        <h5>Build <span class="ar">البرمجة</span></h5>
+        <p>Patrick codes it into a fast, live website.<span class="ar">باتريك يبرمجها موقع سريع ومباشر.</span></p>
+      </div>
+      <div class="step">
+        <div class="dur">Day 10</div>
+        <div class="no">5</div>
+        <h5>Launch <span class="ar">الإطلاق</span></h5>
+        <p>We deploy, hand over files, you go live.<span class="ar">نرفع الموقع ونسلّم الملفات وتبدأ.</span></p>
+      </div>
+    </div>
+
+    <div class="terms">
+      <div class="term">
+        <h6>Payment <span class="ar">الدفع</span></h6>
+        <p><b>50%</b> via InstaPay to book · <b>50%</b> on delivery<span class="ar">٥٠٪ إنستاباي للحجز · ٥٠٪ عند التسليم</span></p>
+      </div>
+      <div class="term">
+        <h6>Revisions <span class="ar">المراجعات</span></h6>
+        <p><b>2 rounds</b> included on every project<span class="ar">جولتين مراجعة في كل مشروع</span></p>
+      </div>
+      <div class="term">
+        <h6>Languages <span class="ar">اللغات</span></h6>
+        <p>Arabic &amp; English · <b>عربي وإنجليزي</b><span class="ar">تصميم ومحتوى بالاتنين</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="brandmark"><span class="df">DF</span><span>DOUBLE FORM</span></div>
+  <div class="pageno">07</div>
+</section>
+
+<!-- ============ 9 · CLOSING ============ -->
+<section class="slide close">
+  <div class="inner">
+    <span class="mono-big mono">D<b>F</b></span>
+    <h2>Double Form</h2>
+    <div class="line">Two Minds. One Form.</div>
+    <div class="line ar">عقلان. شكل واحد.</div>
+    <div class="desc">
+      Let's build something that stands out.
+      <span class="ar">يلا نبني حاجة تفرض حضورها.</span>
+    </div>
+
+    <div class="contacts">
+      <div class="contact">
+        <div class="lbl">WhatsApp · Phone</div>
+        <div class="val">015 517 87902<small>+20 155 178 7902</small></div>
+      </div>
+      <div class="contact">
+        <div class="lbl">Phone · تليفون</div>
+        <div class="val">012 733 17502<small>+20 127 331 7502</small></div>
+      </div>
+      <div class="contact">
+        <div class="lbl">Payment · الدفع</div>
+        <div class="val">InstaPay<small>50% BOOK · 50% DELIVERY</small></div>
+      </div>
+    </div>
+
+    <div class="socials">
+      <span>Instagram <b>@doubleform147</b></span>
+      <span>TikTok <b>@double_form</b></span>
+      <span>Facebook <b>Double Form</b></span>
+    </div>
+
+    <div class="offer">
+      Founding Client Offer — 30% off for the first 3 clients
+      <span class="ar">عرض أول ٣ عملاء — خصم ٣٠٪ مقابل تقييم مكتوب أو فيديو</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
